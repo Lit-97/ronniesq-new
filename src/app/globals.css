@@ -3,3 +3,364 @@
 @import "../styles/components.css";
 @import "../styles/sections.css";
 @import "../styles/responsive.css";
+
+/* -------------------------------------
+   HOLIDAY HOURS POPUP — OPTION B
+   All rules are scoped to the pop-up.
+------------------------------------- */
+
+.holiday-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    isolation: isolate;
+}
+
+.holiday-popup__backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(0, 0, 0, 0.79);
+    cursor: pointer;
+}
+
+.holiday-popup__card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 660px);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 125px 32px 29px;
+    border: 2px solid #d3aa5d;
+    border-radius: 27px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(27, 48, 57, 0.44), transparent 65%),
+        linear-gradient(165deg, #091522 0%, #111927 64%, #10131b 100%);
+    box-shadow: 0 26px 75px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(212, 164, 78, 0.07);
+    text-align: center;
+}
+
+.holiday-popup__card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 68px;
+    z-index: 1;
+    pointer-events: none;
+
+    background-image: url("/images/ronniesq_snowbank.png");
+    background-position: center bottom;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.holiday-popup__garland {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+    user-select: none;
+}
+
+.holiday-popup__snow {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.holiday-popup__snow span {
+    position: absolute;
+    top: -10%;
+    color: rgba(234, 244, 255, 0.69);
+    font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
+    line-height: 1;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.29);
+    animation-name: holidaySnowFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    user-select: none;
+}
+
+@keyframes holidaySnowFall {
+    0% {
+        transform: translate3d(-10px, -25px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate3d(18px, 850px, 0) rotate(70deg);
+        opacity: 0;
+    }
+}
+
+.holiday-popup__close {
+    position: absolute;
+    top: 13px;
+    right: 9px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid #ddb86d;
+    border-radius: 50%;
+    color: #fff;
+    background: #11151c;
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.holiday-popup__close:hover,
+.holiday-popup__close:focus-visible {
+    background: #4d1918;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.holiday-popup__content {
+    position: relative;
+    z-index: 3;
+}
+
+.holiday-popup__eyebrow {
+    margin: 0 0 9px;
+    color: #e9c77e;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(13px, 2vw, 17px);
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 4px #000;
+}
+
+.holiday-popup__title {
+    margin: 0 auto 16px;
+    max-width: 580px;
+    color: #fff;
+    font-family: "Kaisei Opti", Georgia, serif;
+    font-size: clamp(3rem, 4vw, 3.8rem);
+    font-weight: 500;
+    font-style: normal;
+    letter-spacing: 0;
+    line-height: 1.25;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+.holiday-popup__title::after {
+    content: "";
+    display: block;
+    width: 48%;
+    height: 3px;
+    margin: 8px auto 0;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, #a71b20 25%, #d63b3b 75%, transparent);
+}
+
+.holiday-popup__text {
+    max-width: 520px;
+    margin: 0 auto 20px;
+    color: #eeeae1;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: clamp(14px, 2.7vw, 16px);
+    line-height: 1.6;
+}
+
+.holiday-popup__hours {
+    overflow: hidden;
+    margin: 0 0 23px;
+    padding: 8px 21px;
+    border: 1.5px solid #d6a95d;
+    border-radius: 16px;
+    background: linear-gradient(130deg, rgba(66, 8, 8, 0.97), rgba(104, 24, 19, 0.88), rgba(55, 12, 12, 0.98));
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.24);
+}
+
+.holiday-popup__hours-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(13px, 2.8vw, 17px);
+    line-height: 1.35;
+    text-align: left;
+}
+
+.holiday-popup__hours-row+.holiday-popup__hours-row {
+    border-top: 1px solid rgba(230, 189, 109, 0.58);
+}
+
+.holiday-popup__hours-row span {
+    color: #fffaf0;
+}
+
+.holiday-popup__hours-row strong {
+    color: #f1cf80;
+    font-weight: 700;
+    text-align: right;
+}
+
+.holiday-popup__actions {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 14px;
+}
+
+.holiday-popup__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 47px;
+    padding: 12px 20px;
+    border: 1.5px solid #dbaf65;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgba(255, 235, 182, 0.16);
+    color: #fff;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: box-shadow 160ms ease;
+}
+
+.holiday-popup__action--primary {
+    background: linear-gradient(135deg, #9f1b19, #680e0d);
+}
+
+.holiday-popup__action--secondary {
+    min-width: 110px;
+    background: linear-gradient(135deg, #32251a, #1b1b1c);
+}
+
+.holiday-popup__action:hover {
+    transform: none;
+    box-shadow:
+        0 0 0 2px rgba(255, 230, 175, 0.25),
+        inset 0 0 0 1px rgba(255, 235, 182, 0.16);
+}
+
+.holiday-popup__action:focus-visible {
+    transform: none;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+@media (max-width: 575px) {
+    .holiday-popup {
+        padding: 10px;
+    }
+
+    .holiday-popup__card {
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+        padding: 86px 18px 22px;
+        border-radius: 19px;
+    }
+
+    .holiday-popup__close {
+        top: 4px;
+        right: 3px;
+        width: 33px;
+        height: 33px;
+        font-size: 23px;
+    }
+
+    .holiday-popup__eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.10em;
+    }
+
+    .holiday-popup__title {
+        font-size: clamp(29px, 7vw, 38px);
+    }
+
+    .holiday-popup__text {
+        margin-bottom: 15px;
+    }
+
+    .holiday-popup__hours {
+        padding: 7px 12px;
+        border-radius: 12px;
+        margin-bottom: 17px;
+    }
+
+    .holiday-popup__hours-row {
+        gap: 8px;
+        font-size: 13px;
+        padding: 10px 0;
+    }
+
+    .holiday-popup__actions {
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .holiday-popup__action {
+        width: 100%;
+        min-height: 42px;
+    }
+}
+
+@media (max-width: 370px) {
+    .holiday-popup__hours-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .holiday-popup__hours-row strong {
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .holiday-popup__snow span {
+        animation: none;
+        opacity: 0.13;
+    }
+
+    .holiday-popup__action {
+        transition: none;
+    }
+}
+
+@media (max-width: 575px) {
+    .holiday-popup__title {
+        font-size: clamp(2.8rem, 5vw, 3.2rem);
+    }
+
+    .holiday-popup__card::after {
+        height: 45px;
+    }
+}

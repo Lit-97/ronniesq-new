@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import SiteScripts from "@/components/SiteScripts";
 import OrderModalController from "@/components/OrderModalController";
 import { getRestaurantHoursCalendar } from "@/lib/restaurant-hours-calendar";
+import { getHeaderHours } from "@/lib/restaurant-hours";
 import RestaurantHoursSchedule from "@/components/RestaurantHoursSchedule";
 import { getRestaurantContactInfo } from "@/lib/restaurant-contact";
 import { getRestaurantLocationInfo } from "@/lib/restaurant-location";
@@ -24,11 +25,13 @@ export const metadata = {
 export default async function AboutPage() {
     const [
         hoursCalendar,
+        regularHours,
         contactInfo,
         locationInfo,
         aboutContent,
     ] = await Promise.all([
         getRestaurantHoursCalendar(),
+        getHeaderHours(),
         getRestaurantContactInfo(),
         getRestaurantLocationInfo(),
         getAboutPageContent(),
@@ -177,7 +180,19 @@ export default async function AboutPage() {
 
 
                                 <div className="about-story-hours">
-                                    <RestaurantHoursSchedule calendar={hoursCalendar} />
+                                     {hoursCalendar.mode === "special" ? (
+                                        <RestaurantHoursSchedule calendar={hoursCalendar} />
+                                     ) : (
+                                         regularHours.weeklyScheduleLines.map((line) => (
+                                             <div
+                                                 className="about-story-hours-row"
+                                                 key={`${line.dayLabel}-${line.hoursText}`}
+                                             >
+                                                 <span>Open {line.dayLabel}</span>
+                                                 <strong>{line.hoursText}</strong>
+                                            </div>
+                                         ))
+                                     )}
                                 </div>
 
                             </article>

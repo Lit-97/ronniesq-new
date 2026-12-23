@@ -1,5 +1,6 @@
 
 import { getRestaurantHoursCalendar } from "@/lib/restaurant-hours-calendar";
+import { getHeaderHours } from "@/lib/restaurant-hours";
 import RestaurantHoursSchedule from "@/components/RestaurantHoursSchedule";
 import { getRestaurantContactInfo } from "@/lib/restaurant-contact";
 import { getRestaurantLocationInfo } from "@/lib/restaurant-location";
@@ -39,10 +40,12 @@ const socialLinks = [
 export default async function Footer() {
   const [
     hoursCalendar,
+    regularHours,
     contactInfo,
     locationInfo,
   ] = await Promise.all([
     getRestaurantHoursCalendar(),
+    getHeaderHours(),
     getRestaurantContactInfo(),
     getRestaurantLocationInfo(),
   ]);
@@ -113,7 +116,18 @@ export default async function Footer() {
             </a>
 
             <div className="footer-hours">
-              <RestaurantHoursSchedule calendar={hoursCalendar} />
+              {hoursCalendar.mode === "special" ? (
+                <RestaurantHoursSchedule calendar={hoursCalendar} />
+              ) : (
+                regularHours.weeklyScheduleLines.map((line) => (
+                  <p
+                    className="body-4"
+                    key={`${line.dayLabel}-${line.hoursText}`}
+                  >
+                    {line.dayLabel} : {line.hoursText}
+                  </p>
+                ))
+              )}
             </div>
 
             <div className="wrapper" aria-hidden="true">

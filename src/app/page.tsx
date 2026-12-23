@@ -12,6 +12,7 @@ import SpecialDish from "@/components/SpecialDish";
 import Testimonials from "@/components/Testimonials";
 import OrderModalController from "@/components/OrderModalController";
 import { getRestaurantHoursCalendar } from "@/lib/restaurant-hours-calendar";
+import { getHeaderHours } from "@/lib/restaurant-hours";
 import { getRestaurantContactInfo } from "@/lib/restaurant-contact";
 import { getRestaurantLocationInfo } from "@/lib/restaurant-location";
 import { getRestaurantNotices } from "@/lib/restaurant-notices";
@@ -22,11 +23,13 @@ export default async function Home() {
 
   const [
     hoursCalendar,
+    regularHours,
     contactInfo,
     locationInfo,
     customerNotices,
   ] = await Promise.all([
     getRestaurantHoursCalendar(),
+    getHeaderHours(),
     getRestaurantContactInfo(),
     getRestaurantLocationInfo(),
     getRestaurantNotices(),
@@ -60,6 +63,7 @@ export default async function Home() {
 
           <ContactReservation
             hoursCalendar={hoursCalendar}
+            weeklyScheduleLines={regularHours.weeklyScheduleLines}
             phone={contactInfo.phone}
             phoneHref={contactInfo.phoneHref}
             fullAddress={locationInfo.fullAddress}

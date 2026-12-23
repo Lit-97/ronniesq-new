@@ -473,7 +473,25 @@ export default async function ContactPage() {
 
 
                                 <div className="contact-page-hours">
-                                    <RestaurantHoursSchedule calendar={hoursCalendar} />
+                                     {hoursCalendar.mode === "special" ? (
+                                        <RestaurantHoursSchedule calendar={hoursCalendar} />
+                                     ) : (
+                                         hoursCalendar.regularDays.map((day) => (
+                                             <div
+                                                 className="contact-page-hours-row"
+                                                 key={day.key}
+                                             >
+                                                 <span>{day.label}</span>
+                                                 <strong
+                                                     className={day.isOpen ? undefined : "contact-page-closed"}
+                                                 >
+                                                     {day.isOpen && day.opensAt && day.closesAt
+                                                         ? `${formatContactTime(day.opensAt)} – ${formatContactTime(day.closesAt)}`
+                                                         : "Closed"}
+                                                 </strong>
+                                            </div>
+                                         ))
+                                     )}
                                 </div>
 
 

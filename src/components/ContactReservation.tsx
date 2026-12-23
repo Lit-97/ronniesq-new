@@ -13,9 +13,14 @@ type CustomerNoticeDisplay = {
   isEnabled: boolean;
 };
 
+type WeeklyScheduleLine = {
+  dayLabel: string;
+  hoursText: string;
+};
 
 type ContactReservationProps = {
   hoursCalendar: RestaurantHoursCalendar;
+  weeklyScheduleLines: WeeklyScheduleLine[];
   phone: string;
   phoneHref: string;
   fullAddress: string;
@@ -27,6 +32,7 @@ type ContactReservationProps = {
 
 export default function ContactReservation({
   hoursCalendar,
+  weeklyScheduleLines,
   phone,
   phoneHref,
   fullAddress,
@@ -302,7 +308,25 @@ export default function ContactReservation({
             </address>
 
 
-            <RestaurantHoursSchedule calendar={hoursCalendar} />
+
+            <p className="contact-label">Hours</p>
+
+            {hoursCalendar.mode === "special" ? (
+              <RestaurantHoursSchedule calendar={hoursCalendar} />
+            ) : (
+              <div className="homepage-hours-list body-4 regular-hours-only">
+                {weeklyScheduleLines.map((line) => (
+                  <div
+                    className="homepage-hours-row homepage-hours-regular-row"
+                    key={`${line.dayLabel}-${line.hoursText}`}
+                  >
+                    <span>{line.dayLabel}</span>
+                    <strong>{line.hoursText}</strong>
+                  </div>
+                ))}
+              </div>
+            )}
+
 
 
             {onlineOrderingNotice?.isEnabled && (

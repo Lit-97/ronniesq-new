@@ -438,7 +438,7 @@ body {
     border-top: 1px solid hsla(38, 61%, 73%, 0.18);
 }
 
-.about-story-hours span {
+.about-story-hours-row span {
     color: var(--gold-crayola);
     font-size: 1.05rem;
     font-weight: var(--weight-bold);
@@ -446,7 +446,7 @@ body {
     text-transform: uppercase;
 }
 
-.about-story-hours strong {
+.about-story-hours-row strong {
     font-family: "Kaisei Opti", serif;
     font-size: 2.25rem;
     font-weight: 400;
