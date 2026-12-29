@@ -1,0 +1,384 @@
+/* Ronnie's Q New Year popup — 2026/27. Intentionally scoped to this notice. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap');
+
+.new-year-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.new-year-popup__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  background: rgb(0 0 0 / 84%);
+  cursor: pointer;
+}
+
+.new-year-popup__card {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  width: min(760px, calc(100vw - 30px), calc((100dvh - 30px) * 1.5));
+  aspect-ratio: 3 / 2;
+  max-height: calc(100dvh - 30px);
+  overflow: hidden;
+  border: 2px solid #e5b35b;
+  border-radius: clamp(16px, 2.3cqw, 27px);
+  color: #fff;
+  background: #060e26;
+  box-shadow:
+    0 28px 90px rgb(0 0 0 / 80%),
+    0 0 0 2px rgb(118 61 5 / 60%),
+    inset 0 0 22px rgb(255 192 78 / 17%);
+  text-align: center;
+}
+
+
+.new-year-popup__scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgb(3 7 25 / 8%) 0%,
+      rgb(3 7 25 / 17%) 48%,
+      rgb(6 10 23 / 6%) 77%,
+      rgb(5 8 22 / 9%) 100%
+    ),
+    url('/images/ronniesq-nashville-new-year.webp');
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% auto;
+}
+
+.new-year-popup__fireworks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.new-year-popup__close {
+  position: absolute;
+  right: 1.3cqw;
+  top: 1.3cqw;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 4.6cqw, 53px);
+  height: clamp(34px, 4.6cqw, 53px);
+  border: 2px solid #efc475;
+  border-radius: 50%;
+  background: rgb(10 13 19 / 96%);
+  color: #fff;
+  box-shadow: 0 1px 8px #000;
+  font: clamp(24px, 3.5cqw, 38px)/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.new-year-popup__close:hover {
+  background: #59191b;
+}
+
+.new-year-popup__close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.new-year-popup__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100%;
+  padding: 7.2cqw 5.2cqw 4.6cqw;
+}
+
+.new-year-popup__eyebrow {
+  margin: 0 auto 0.2cqw;
+  color: #ffe0a0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(12px, 1.95cqw, 16px);
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px #000, 0 0 18px rgb(0 0 0 / 85%);
+  white-space: nowrap;
+}
+
+.new-year-popup__title {
+  margin: 0 auto;
+  color: #fff9f4;
+  font-family: 'Cormorant Garamond', 'Kaisei Opti', Georgia, serif;
+  font-size: clamp(30px, 5.4cqw, 44px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  text-shadow: 0 3px 4px #000, 0 1px 12px rgb(0 0 0 / 60%);
+}
+
+.new-year-popup__flourish {
+  width: 53%;
+  height: 3px;
+  margin: 1.1cqw auto 1.5cqw;
+  border-radius: 100%;
+  background: linear-gradient(90deg, transparent, #b66d22 18%, #ffda83 49%, #ad681d 83%, transparent);
+  box-shadow: 0 1px 9px rgb(255 193 66 / 95%);
+}
+
+.new-year-popup__text {
+  max-width: 82%;
+  margin: 0 auto 2.7cqw;
+  color: #fffaf7;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(13px, 1.95cqw, 16px);
+  font-weight: 700;
+  line-height: 1.31;
+  text-shadow: 0 2px 6px #000, 0 0 12px rgb(0 0 0 / 85%);
+}
+
+.new-year-popup__hours {
+  width: 80%;
+  margin: 1.2cqw auto 2.2cqw;
+  padding: 0.45cqw 2cqw;
+  overflow: hidden;
+  border: 2px solid #f3bb5d;
+  border-radius: 2.2cqw;
+  background: linear-gradient(
+    125deg,
+    rgb(65 1 4 / 98%),
+    rgb(114 8 13 / 96%) 48%,
+    rgb(54 2 5 / 98%)
+  );
+  box-shadow:
+    0 0 20px rgb(0 0 0 / 78%),
+    0 0 9px rgb(243 167 65 / 60%),
+    inset 0 0 19px rgb(0 0 0 / 35%);
+}
+
+.new-year-popup__hours-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  align-items: stretch;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(12px, 2.15cqw, 17px);
+  font-weight: 700;
+  line-height: 1.28;
+  text-align: left;
+}
+
+.new-year-popup__hours-row+.new-year-popup__hours-row {
+  border-top: 1px solid rgb(245 186 88 / 78%);
+}
+
+.new-year-popup__hours-row span,
+.new-year-popup__hours-row strong {
+  display: flex;
+  align-items: center;
+  min-height: 4.1cqw;
+  padding-block: 0.45cqw;
+}
+
+.new-year-popup__hours-row span {
+  color: #fff8f4;
+}
+
+.new-year-popup__hours-row strong {
+  justify-content: flex-end;
+  border-left: 1px solid rgb(251 199 110 / 85%);
+  padding-left: 1.5cqw;
+  color: #ffdc87;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.new-year-popup__actions {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.6cqw;
+  width: 74%;
+  margin: auto auto 0;
+}
+
+.new-year-popup__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7cqw;
+  min-height: 5.4cqw;
+  padding: .8cqw 2.3cqw;
+  border: 2px solid #f0c277;
+  border-radius: 999px;
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(12px, 2.0cqw, 16px);
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: 0 2px 3px #000;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 85%), inset 0 0 0 1px rgb(255 238 175 / 30%);
+  cursor: pointer;
+  transition: box-shadow 150ms ease;
+  white-space: nowrap;
+}
+
+.new-year-popup__action--primary {
+  flex: 1.7;
+  background: linear-gradient(180deg, #bd171c, #840609 78%, #6b0309);
+}
+
+.new-year-popup__action--secondary {
+  flex: 1;
+  background: linear-gradient(180deg, #38291d, #151319 90%);
+}
+
+.new-year-popup__action:hover {
+  box-shadow: 0 0 0 2px rgb(255 223 156 / 33%), 0 3px 9px rgb(0 0 0 / 85%);
+}
+
+.new-year-popup__action:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* On narrow screens, keep the same style but let the hours stay readable. */
+@media (max-width: 700px) {
+  .new-year-popup {
+    padding: 10px;
+  }
+
+  .new-year-popup__card {
+    width: min(100%, 520px);
+    aspect-ratio: auto;
+    max-height: calc(100dvh - 20px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 19px;
+  }
+
+  .new-year-popup__scene {
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .new-year-popup__content {
+    padding: 74px 16px 22px;
+  }
+
+  .new-year-popup__close {
+    top: 8px;
+    right: 8px;
+    width: 38px;
+    height: 38px;
+    font-size: 25px;
+  }
+
+  .new-year-popup__eyebrow {
+    font-size: clamp(12px, 3cqw, 15px);
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .new-year-popup__title {
+    max-width: 100%;
+    font-size: clamp(29px, 7.3cqw, 38px);
+    line-height: 1.03;
+    white-space: normal;
+  }
+
+  .new-year-popup__flourish {
+    width: 55%;
+    margin: 9px auto 14px;
+  }
+
+  .new-year-popup__text {
+    max-width: 100%;
+    margin-bottom: 16px;
+    font-size: clamp(14px, 3.2cqw, 16px);
+    font-family: Georgia, serif;
+    line-height: 1.45;
+  }
+
+  .new-year-popup__hours {
+    width: 100%;
+    padding: 5px 11px;
+    border-radius: 13px;
+    margin-bottom: 15px;
+  }
+
+  .new-year-popup__hours-row {
+    font-size: clamp(12px, 3.2cqw, 15px);
+  }
+
+  .new-year-popup__hours-row span,
+  .new-year-popup__hours-row strong {
+    min-height: 44px;
+    padding-block: 7px;
+  }
+
+  .new-year-popup__hours-row strong {
+    padding-left: 9px;
+    white-space: normal;
+  }
+
+  .new-year-popup__actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .new-year-popup__action {
+    min-height: 42px;
+    padding: 9px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 370px) {
+  .new-year-popup__content {
+    padding: 74px 12px 21px;
+  }
+
+  .new-year-popup__hours-row {
+    grid-template-columns: 1fr;
+  }
+
+  .new-year-popup__hours-row span,
+  .new-year-popup__hours-row strong {
+    min-height: 0;
+    padding-block: 4px;
+  }
+
+  .new-year-popup__hours-row strong {
+    border-left: 0;
+    padding-left: 0;
+    justify-content: start;
+    text-align: left;
+  }
+
+  .new-year-popup__actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-year-popup__action {
+    transition: none;
+  }
+}

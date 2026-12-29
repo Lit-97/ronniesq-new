@@ -2,54 +2,87 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import NewYearFireworks from "@/components/NewYearFireworks";
+import "@/styles/new-year-popup.css";
 
-const POPUP_KEY = "ronniesq-holiday-hours-popup-2026";
-const START_AT = new Date("2026-12-22T00:00:00-06:00").getTime();
-const END_AT = new Date("2026-12-26T23:59:59-06:00").getTime();
+// Starts immediately for New Year's week and disappears automatically on January 3.
+// Both times are in Ronnie's Q's Central Standard Time (UTC-6).
+const POPUP_KEY = "ronniesq-new-year-hours-popup-2026-2027";
+const START_AT = new Date("2026-12-28T00:00:00-06:00").getTime();
+const END_AT = new Date("2027-01-03T00:00:00-06:00").getTime();
 
-function isWithinHolidayWindow() {
-  const now = Date.now();
-  return now >= START_AT && now <= END_AT;
-}
+const specialHours = [
+  { label: "Tues, Dec 29", hours: "CLOSED" },
+  { label: "Wed, Dec 30", hours: "10:30 AM – 7:00 PM" },
+  { label: "Thurs, Dec 31", hours: "10:30 AM – 2:00 PM" },
+  { label: "Fri, Jan 1 – Sat, Jan 2", hours: "CLOSED" },
+];
 
 export default function HolidayHoursPopup() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!pathname || pathname.startsWith("/admin") || !isWithinHolidayWindow()) {
+    const now = Date.now();
+    if (
+      !pathname ||
+      pathname.startsWith("/admin") ||
+      now < START_AT ||
+      now >= END_AT
+    ) {
       setIsOpen(false);
       return;
     }
 
     setIsOpen(window.sessionStorage.getItem(POPUP_KEY) !== "dismissed");
+
+    // If the page stays open across the end date, hide the notice automatically.
+    const expirationTimer = window.setTimeout(() => setIsOpen(false), END_AT - now);
+    return () => window.clearTimeout(expirationTimer);
   }, [pathname]);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    const originalOverflow = document.body.style.overflow;
     const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
 
-    const handleKeydown = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         window.sessionStorage.setItem(POPUP_KEY, "dismissed");
         setIsOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const focusable = cardRef.current?.querySelectorAll<HTMLElement>(
+        "button:not([disabled]), a[href]",
+      );
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
-    document.addEventListener("keydown", handleKeydown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = originalOverflow;
-      document.removeEventListener("keydown", handleKeydown);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
       previousFocus?.focus();
     };
   }, [isOpen]);
 
-  const handleClose = () => {
+  const dismiss = () => {
     window.sessionStorage.setItem(POPUP_KEY, "dismissed");
     setIsOpen(false);
   };
@@ -58,94 +91,68 @@ export default function HolidayHoursPopup() {
 
   return (
     <div
-      className="holiday-popup"
+      className="new-year-popup"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="holiday-popup-title"
-      aria-describedby="holiday-popup-description"
+      aria-labelledby="new-year-popup-title"
+      aria-describedby="new-year-popup-description"
     >
       <button
         type="button"
-        className="holiday-popup__backdrop"
-        aria-label="Close holiday notice"
-        onClick={handleClose}
+        className="new-year-popup__backdrop"
+        onClick={dismiss}
+        aria-label="Close New Year hours notice"
+        tabIndex={-1}
       />
 
-      <div className="holiday-popup__card">
-        {/* Decorative artwork, with real buttons and editable hours below. */}
-        <img
-          src="/images/ronniesq_holiday_realistic_garland.png"
-          className="holiday-popup__garland"
-          alt=""
-          aria-hidden="true"
-        />
-
-        <div className="holiday-popup__snow" aria-hidden="true">
-          {Array.from({ length: 24 }, (_, index) => {
-            const duration = 12 + (index % 7);
-            return (
-              <span
-                key={index}
-                style={{
-                  left: `${(index * 37) % 97}%`,
-                  fontSize: `${12 + (index % 4) * 4}px`,
-                  animationDuration: `${duration}s`,
-                  animationDelay: `${-((index + 1) / 24) * duration}s`,
-                }}
-              >
-                {index % 3 === 0 ? "❄" : index % 3 === 1 ? "❅" : "❆"}
-              </span>
-            );
-          })}
+      <div className="new-year-popup__card" ref={cardRef}>
+        <div className="new-year-popup__scene" aria-hidden="true">
+          <div className="new-year-popup__skyline" />
+          <NewYearFireworks />
         </div>
 
         <button
           ref={closeButtonRef}
           type="button"
-          className="holiday-popup__close"
-          aria-label="Close holiday notice"
-          onClick={handleClose}
+          className="new-year-popup__close"
+          aria-label="Close New Year hours notice"
+          onClick={dismiss}
         >
           ×
         </button>
 
-        <div className="holiday-popup__content">
-          <p className="holiday-popup__eyebrow">Ronnie&apos;s Q Holiday Notice</p>
-          <h2 className="holiday-popup__title" id="holiday-popup-title">
-            Please check our holiday hours
+        <div className="new-year-popup__content">
+          <p className="new-year-popup__eyebrow">Ronnie&apos;s Q New Year Notice</p>
+          <h2 className="new-year-popup__title" id="new-year-popup-title">
+            Please check our New Year hours
           </h2>
-          <p className="holiday-popup__text" id="holiday-popup-description">
-            Planning BBQ for the holidays? Please check our special hours and
-            plan ahead for pickup so you don&apos;t miss out!
+          <div className="new-year-popup__flourish" aria-hidden="true" />
+          <p className="new-year-popup__text" id="new-year-popup-description">
+            Planning BBQ for the New Year? Please check our special holiday hours
+            and plan ahead for pickup.
           </p>
 
-          <div className="holiday-popup__hours" aria-label="Christmas week hours">
-            <div className="holiday-popup__hours-row">
-              <span>Tue, Dec 22 – Wed, Dec 23</span>
-              <strong>10:30 AM – 7:00 PM</strong>
-            </div>
-            <div className="holiday-popup__hours-row">
-              <span>Thu, Dec 24</span>
-              <strong>10:30 AM – 2:00 PM</strong>
-            </div>
-            <div className="holiday-popup__hours-row">
-              <span>Fri, Dec 25 – Mon, Dec 28</span>
-              <strong>CLOSED</strong>
-            </div>
+          <div className="new-year-popup__hours" aria-label="New Year week hours">
+            {specialHours.map((day) => (
+              <div className="new-year-popup__hours-row" key={day.label}>
+                <span>{day.label}</span>
+                <strong>{day.hours}</strong>
+              </div>
+            ))}
           </div>
 
-          <div className="holiday-popup__actions">
+          <div className="new-year-popup__actions">
             <a
+              className="new-year-popup__action new-year-popup__action--primary"
               href="/contact"
-              className="holiday-popup__action holiday-popup__action--primary"
-              onClick={handleClose}
+              onClick={dismiss}
             >
               View Holiday Hours <span aria-hidden="true">›</span>
             </a>
             <button
               type="button"
-              className="holiday-popup__action holiday-popup__action--secondary"
-              onClick={handleClose}
+              className="new-year-popup__action new-year-popup__action--secondary"
+              onClick={dismiss}
             >
               Got It
             </button>
