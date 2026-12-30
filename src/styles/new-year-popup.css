@@ -273,9 +273,27 @@
     border-radius: 19px;
   }
 
+  /* Keep the entire Nashville panorama visible on narrow screens.
+     A separate layer gives the skyline extra vertical room without cropping
+     out the Batman Building or the bridge. */
   .new-year-popup__scene {
-    background-position: center center;
-    background-size: cover;
+    background-image: none;
+    background-color: #060e26;
+  }
+
+  .new-year-popup__scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(180deg, rgb(3 7 25 / 5%), rgb(3 7 25 / 9%)),
+      url('/images/ronniesq-nashville-new-year.webp');
+    background-repeat: no-repeat;
+    background-position: center center, center bottom;
+    background-size: 100% 100%, 100% auto;
+    transform: scaleY(1.55);
+    transform-origin: center bottom;
+    pointer-events: none;
   }
 
   .new-year-popup__content {
@@ -341,12 +359,21 @@
   .new-year-popup__actions {
     width: 100%;
     gap: 10px;
+    /* Open a clear skyline window between the hours and the buttons. */
+    margin: clamp(92px, 16dvh, 138px) auto 0;
   }
 
   .new-year-popup__action {
     min-height: 42px;
     padding: 9px;
     font-size: 13px;
+  }
+}
+
+/* Short phones get a smaller scenery window so the buttons remain reachable. */
+@media (max-width: 700px) and (max-height: 620px) {
+  .new-year-popup__actions {
+    margin-top: 48px;
   }
 }
 
