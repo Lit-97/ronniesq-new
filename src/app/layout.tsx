@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import HolidayHoursPopup from "@/components/HolidayHoursPopup";
+import WebsiteAnalytics from "@/components/WebsiteAnalytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function RootLayout({
       <body id="top">
         <HolidayHoursPopup />
         {children}
+        <WebsiteAnalytics />
 
         <Script
           type="module"
